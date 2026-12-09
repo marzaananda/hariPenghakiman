@@ -7,8 +7,8 @@
 }
 
 html {
-  /* scroll-behavior: smooth; */
-  /* background: #000 */
+  scroll-behavior: smooth;
+  background: #000;
 }
 
 body {
@@ -26,7 +26,7 @@ a {
 }
 
 a:hover {
-  /* text-decoration: underline; */
+  text-decoration: underline;
   text-underline-offset: 6px
 }
 
@@ -45,7 +45,7 @@ img {
 .credit {
   position: fixed;
   left: 4px;
-  /* right: 4px; */
+  right: 4px;
   top: 50%;
   writing-mode: vertical-lr;
   transform: rotate(180deg) translateY(50%);
@@ -53,9 +53,9 @@ img {
   color: #fff
 }
 
-/* .frame {
+.frame {
   border: 2px solid #fff;
-} */
+}
 
 .frame {
   position: relative;
@@ -67,7 +67,7 @@ img {
 .hero {
   display: flex;
   justify-content: space-between;
-  /* align-items: flex-start; */
+  align-items: flex-start;
   min-height: 620px;
   padding: 24px 20px 22px;
   border-bottom: 2px solid #fff;
@@ -76,8 +76,8 @@ img {
 
 .hero-left {
   align-self: flex-start;
-  /* width: min(240px, 100%); */
-  /* font-size: 12px; */
+  width: min(240px, 100%);
+  font-size: 12px;
 
 }
 
@@ -151,7 +151,7 @@ img {
   position: absolute;
   width: 1px;
   height: 1px;
-  /* overflow: hidden; */
+  overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap
 }
@@ -224,6 +224,7 @@ p {
   align-items: center;
   background-color: chocolate;
 }
+
 .figura-mid h1 p {
   flex-wrap: wrap;
 }
@@ -249,7 +250,7 @@ button {
 }
 
 button:hover {
-  /* text-decoration: underline; */
+  text-decoration: underline;
 }
 
 footer {

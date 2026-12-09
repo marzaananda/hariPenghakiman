@@ -22,7 +22,7 @@
         <nav aria-label="Navigasi utama">
           <ul>
             <li><a href="#tours">TOURS</a></li>
-            <li><a href="#open-trip">OPEN TRIP</a></li>
+            <li><a href="auth/form.php">OPEN TRIP</a></li>
             <li><a href="#gallery">GALLERY</a></li>
             <li><a href="#shop">SHOP</a></li>
           </ul>
@@ -56,10 +56,10 @@
           <figure><img src="imagesguua/c.jpg" alt=""></figure>
           <figure><img src="imagesguua/images(5).jpg" alt=""></figure>
           <figure><img src="imagesguua/d.jpg" alt=""></figure>
-          <figure><img src="imagesguua/e.jpg" alt=""></figure>
+          <!-- <figure><img src="imagesguua/e.jpg" alt=""></figure>
           <figure><img src="imagesguua/f.jpg" alt=""></figure>
           <figure></figure>
-          <figure></figure>
+          <figure></figure> -->
         </div>
       </section>
 
