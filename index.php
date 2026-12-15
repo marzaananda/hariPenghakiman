@@ -22,7 +22,8 @@
         <nav aria-label="Navigasi utama">
           <ul>
             <li><a href="#tours">TOURS</a></li>
-            <li><a href="auth/form.php">OPEN TRIP</a></li>
+            <li><a href="auth/form.php">OPEN TRIP(admin)</a></li>
+            <li><a href="open-trip/index.php">OPEN TRIP</a></li>
             <li><a href="#gallery">GALLERY</a></li>
             <li><a href="#shop">SHOP</a></li>
           </ul>

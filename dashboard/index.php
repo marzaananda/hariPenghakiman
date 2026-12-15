@@ -31,7 +31,7 @@ if (!isset($_SESSION['id_pengguna'])) {
     <a href="../controller/PaketTripController.php">
         Kelola Paket Trip
     </a>
-    
+    <a href="../controller/PendaftaranController.php">Kelola Pendaftaran</a>
     <form action="../controller/LogoutController.php" method="POST">
         <button type="submit">Logout</button>
     </form>

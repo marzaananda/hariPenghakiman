@@ -152,4 +152,24 @@ class PaketTrip extends Connection
             return 'failed';
         }
     }
+    public function getAvailable()
+    {
+
+        $sql = "SELECT * FROM paket_trip
+            WHERE status_paket = 'Tersedia'
+            ORDER BY tanggal_berangkat ASC";
+
+        $result = $this->conn->query($sql);
+
+        if (!$result) {
+            return [];
+        }
+
+        $data = [];
+        while ($row = $result->fetch_assoc()) {
+            $data[] = $row;
+        }
+
+        return $data;
+    }
 }
