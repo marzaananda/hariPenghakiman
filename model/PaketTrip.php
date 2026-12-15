@@ -62,4 +62,94 @@ class PaketTrip extends Connection
 
         return $result;
     }
+    public function getById($id)
+    {
+
+        $sql = "SELECT * FROM paket_trip WHERE id_trip = ?";
+
+        $stmt = $this->conn->prepare($sql);
+
+        if (!$stmt) {
+            return null;
+        }
+
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+
+        $result = $stmt->get_result();
+        $data = $result->fetch_assoc();
+
+        $stmt->close();
+
+        return $data;
+    }
+
+    public function update($id, $data)
+    {
+
+        $sql = "UPDATE paket_trip
+            SET nama_trip = ?,
+                destinasi = ?,
+                harga = ?,
+                tanggal_berangkat = ?,
+                kuota = ?,
+                deskripsi = ?,
+                gambar = ?,
+                status_paket = ?
+            WHERE id_trip = ?";
+
+        $stmt = $this->conn->prepare($sql);
+
+        if (!$stmt) {
+            return false;
+        }
+
+        $stmt->bind_param(
+            "ssdsisssi",
+            $data['nama_trip'],
+            $data['destinasi'],
+            $data['harga'],
+            $data['tanggal_berangkat'],
+            $data['kuota'],
+            $data['deskripsi'],
+            $data['gambar'],
+            $data['status_paket'],
+            $id
+        );
+
+        $result = $stmt->execute();
+        $stmt->close();
+
+        return $result;
+    }
+    public function delete($id)
+    {
+
+        $sql = "DELETE FROM paket_trip WHERE id_trip = ?";
+
+        $stmt = $this->conn->prepare($sql);
+
+        if (!$stmt) {
+            return 'failed';
+        }
+
+        $stmt->bind_param("i", $id);
+
+        try {
+            $stmt->execute();
+            $affected = $stmt->affected_rows;
+            $stmt->close();
+
+            return $affected > 0 ? 'deleted' : 'not_found';
+        } catch (mysqli_sql_exception $e) {
+            $stmt->close();
+
+            // Kode error 1451 = data masih dipakai oleh foreign key di tabel lain
+            if ($e->getCode() === 1451) {
+                return 'in_use';
+            }
+
+            return 'failed';
+        }
+    }
 }
