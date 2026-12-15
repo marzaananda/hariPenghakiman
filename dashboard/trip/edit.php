@@ -10,69 +10,136 @@ if (!isset($paket)) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Paket Trip</title>
+    <title>Edit Paket Trip - Pesona Indonesia</title>
+    <link rel="stylesheet" href="../dashboard/admin.css">
 </head>
 
 <body>
 
-    <h1>Edit Paket Trip</h1>
+    <div class="admin-layout">
 
-    <a href="PaketTripController.php">Kembali ke Daftar Paket</a>
+        <aside class="sidebar">
+            <div>
+                <div class="sidebar-brand">
+                    <a href="../dashboard/index.php">Pesona Indonesia</a>
+                    <small>Admin Panel</small>
+                </div>
 
-    <?php if (isset($_GET['error'])) : ?>
-        <p style="color:red;">
-            <?php
-            if ($_GET['error'] === 'empty') {
-                echo "Mohon lengkapi data dengan benar.";
-            } elseif ($_GET['error'] === 'failed') {
-                echo "Gagal memperbarui data paket.";
-            }
-            ?>
-        </p>
-    <?php endif; ?>
+                <nav class="sidebar-nav">
+                    <a href="../dashboard/index.php">Dashboard</a>
+                    <a href="PaketTripController.php" class="active">Kelola Paket Trip</a>
+                    <a href="PendaftaranController.php">Kelola Pendaftaran</a>
+                </nav>
+            </div>
 
-    <form action="PaketTripController.php?action=update" method="POST">
+            <div class="sidebar-footer">
+                <a href="OpenTripController.php" target="_blank">Lihat Website</a>
+                <a href="LogoutController.php">Logout</a>
+            </div>
+        </aside>
 
-        <input type="hidden" name="id_trip" value="<?= (int) $paket['id_trip']; ?>">
+        <main class="main-content">
 
-        <label>Nama Trip</label><br>
-        <input type="text" name="nama_trip" value="<?= htmlspecialchars($paket['nama_trip']); ?>" required>
-        <br><br>
+            <div class="page-header">
+                <div>
+                    <h1>Edit Paket Trip</h1>
+                    <p class="page-subtitle">Perbarui informasi, kuota, status ketersediaan, atau foto destinasi paket.</p>
+                </div>
+                <a href="PaketTripController.php" class="btn btn-outline">&larr; Kembali ke Daftar Paket</a>
+            </div>
 
-        <label>Destinasi</label><br>
-        <input type="text" name="destinasi" value="<?= htmlspecialchars($paket['destinasi']); ?>" required>
-        <br><br>
+            <?php if (isset($_GET['error'])) : ?>
+                <div class="alert alert-error">
+                    <?php
+                    if ($_GET['error'] === 'empty') {
+                        echo "Mohon lengkapi data wajib dengan benar.";
+                    } elseif ($_GET['error'] === 'invalid_image') {
+                        echo "Format gambar harus JPG, JPEG, PNG, atau WEBP.";
+                    } elseif ($_GET['error'] === 'file_too_large') {
+                        echo "Ukuran gambar maksimal 2 MB.";
+                    } elseif ($_GET['error'] === 'upload_failed') {
+                        echo "Gagal mengunggah file gambar ke server.";
+                    } elseif ($_GET['error'] === 'failed') {
+                        echo "Gagal memperbarui data paket.";
+                    }
+                    ?>
+                </div>
+            <?php endif; ?>
 
-        <label>Harga</label><br>
-        <input type="number" name="harga" min="1" step="0.01" value="<?= htmlspecialchars($paket['harga']); ?>" required>
-        <br><br>
+            <section class="form-card">
+                <form action="PaketTripController.php?action=update" method="POST" enctype="multipart/form-data">
 
-        <label>Tanggal Keberangkatan</label><br>
-        <input type="date" name="tanggal_berangkat" value="<?= htmlspecialchars($paket['tanggal_berangkat']); ?>" required>
-        <br><br>
+                    <input type="hidden" name="id_trip" value="<?= (int) $paket['id_trip']; ?>">
 
-        <label>Kuota Peserta</label><br>
-        <input type="number" name="kuota" min="1" value="<?= htmlspecialchars($paket['kuota']); ?>" required>
-        <br><br>
+                    <div class="form-group">
+                        <label for="nama_trip">Nama Trip</label>
+                        <input type="text" id="nama_trip" name="nama_trip" class="form-control" value="<?= htmlspecialchars($paket['nama_trip']); ?>" required>
+                    </div>
 
-        <label>Deskripsi</label><br>
-        <textarea name="deskripsi" rows="5"><?= htmlspecialchars($paket['deskripsi'] ?? ''); ?></textarea>
-        <br><br>
+                    <div class="form-group">
+                        <label for="destinasi">Destinasi</label>
+                        <input type="text" id="destinasi" name="destinasi" class="form-control" value="<?= htmlspecialchars($paket['destinasi']); ?>" required>
+                    </div>
 
-        <label>Nama File Gambar</label><br>
-        <input type="text" name="gambar" value="<?= htmlspecialchars($paket['gambar'] ?? ''); ?>" placeholder="contoh: bromo.jpg">
-        <br><br>
+                    <div class="form-group">
+                        <label for="harga">Harga per Orang (Rp)</label>
+                        <input type="number" id="harga" name="harga" class="form-control" min="1" step="0.01" value="<?= htmlspecialchars($paket['harga']); ?>" required>
+                    </div>
 
-        <label>Status Paket</label><br>
-        <select name="status_paket" required>
-            <option value="Tersedia" <?= $paket['status_paket'] === 'Tersedia' ? 'selected' : ''; ?>>Tersedia</option>
-            <option value="Tidak Tersedia" <?= $paket['status_paket'] === 'Tidak Tersedia' ? 'selected' : ''; ?>>Tidak Tersedia</option>
-        </select>
-        <br><br>
+                    <div class="form-group">
+                        <label for="tanggal_berangkat">Tanggal Keberangkatan</label>
+                        <input type="date" id="tanggal_berangkat" name="tanggal_berangkat" class="form-control" value="<?= htmlspecialchars($paket['tanggal_berangkat']); ?>" required>
+                    </div>
 
-        <button type="submit">Simpan Perubahan</button>
+                    <div class="form-group">
+                        <label for="kuota">Kuota Peserta</label>
+                        <input type="number" id="kuota" name="kuota" class="form-control" min="1" value="<?= htmlspecialchars($paket['kuota']); ?>" required>
+                    </div>
 
-    </form>
+                    <div class="form-group">
+                        <label for="deskripsi">Deskripsi Perjalanan</label>
+                        <textarea id="deskripsi" name="deskripsi" rows="5" class="form-control"><?= htmlspecialchars($paket['deskripsi'] ?? ''); ?></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Foto Saat Ini</label>
+                        <?php if (!empty($paket['gambar'])) : ?>
+                            <img
+                                src="../imagesguua/<?= htmlspecialchars($paket['gambar']); ?>"
+                                alt="<?= htmlspecialchars($paket['nama_trip']); ?>"
+                                class="img-preview"
+                            >
+                            <span class="form-help">File tersimpan: <?= htmlspecialchars($paket['gambar']); ?></span>
+                        <?php else : ?>
+                            <span class="form-help">Belum ada foto untuk paket ini.</span>
+                        <?php endif; ?>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gambar">Ganti Foto Destinasi (Opsional)</label>
+                        <input type="file" id="gambar" name="gambar" class="form-control" accept=".jpg,.jpeg,.png,.webp">
+                        <span class="form-help">Biarkan kosong jika tidak ingin mengganti foto. Maksimal 2 MB (JPG/PNG/WEBP).</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status_paket">Status Paket</label>
+                        <select id="status_paket" name="status_paket" class="form-control" required>
+                            <option value="Tersedia" <?= $paket['status_paket'] === 'Tersedia' ? 'selected' : ''; ?>>Tersedia</option>
+                            <option value="Tidak Tersedia" <?= $paket['status_paket'] === 'Tidak Tersedia' ? 'selected' : ''; ?>>Tidak Tersedia</option>
+                        </select>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn">Simpan Perubahan</button>
+                        <a href="PaketTripController.php" class="btn btn-outline">Batal</a>
+                    </div>
+
+                </form>
+            </section>
+
+        </main>
+
+    </div>
 
 </body>
 </html>

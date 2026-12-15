@@ -1,64 +1,121 @@
-
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    header("Location: ../../controller/PaketTripController.php?action=create");
+    exit;
+}
+?>
 <!DOCTYPE html>
 <html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Paket Trip</title>
+    <title>Tambah Paket Trip - Pesona Indonesia</title>
+    <link rel="stylesheet" href="../dashboard/admin.css">
 </head>
 
 <body>
 
-    <h1>Tambah Paket Trip</h1>
+    <div class="admin-layout">
 
-    <a href="PaketTripController.php">Kembali ke Daftar Paket</a>
+        <aside class="sidebar">
+            <div>
+                <div class="sidebar-brand">
+                    <a href="../dashboard/index.php">Pesona Indonesia</a>
+                    <small>Admin Panel</small>
+                </div>
 
-    <?php if (isset($_GET['error'])) : ?>
-        <p style="color:red;">
-            <?php
-            if ($_GET['error'] === 'empty') {
-                echo "Mohon lengkapi data dengan benar.";
-            } elseif ($_GET['error'] === 'failed') {
-                echo "Gagal menyimpan data paket.";
-            }
-            ?>
-        </p>
-    <?php endif; ?>
+                <nav class="sidebar-nav">
+                    <a href="../dashboard/index.php">Dashboard</a>
+                    <a href="PaketTripController.php" class="active">Kelola Paket Trip</a>
+                    <a href="PendaftaranController.php">Kelola Pendaftaran</a>
+                </nav>
+            </div>
 
-    <form action="PaketTripController.php?action=store" method="POST">
+            <div class="sidebar-footer">
+                <a href="OpenTripController.php" target="_blank">Lihat Website</a>
+                <a href="LogoutController.php">Logout</a>
+            </div>
+        </aside>
 
-        <label>Nama Trip</label><br>
-        <input type="text" name="nama_trip" required>
-        <br><br>
+        <main class="main-content">
 
-        <label>Destinasi</label><br>
-        <input type="text" name="destinasi" required>
-        <br><br>
+            <div class="page-header">
+                <div>
+                    <h1>Tambah Paket Trip</h1>
+                    <p class="page-subtitle">Masukkan detail paket perjalanan Open Trip baru yang akan ditawarkan.</p>
+                </div>
+                <a href="PaketTripController.php" class="btn btn-outline">&larr; Kembali ke Daftar Paket</a>
+            </div>
 
-        <label>Harga</label><br>
-        <input type="number" name="harga" min="1" step="0.01" required>
-        <br><br>
+            <?php if (isset($_GET['error'])) : ?>
+                <div class="alert alert-error">
+                    <?php
+                    if ($_GET['error'] === 'empty') {
+                        echo "Mohon lengkapi data wajib dengan benar.";
+                    } elseif ($_GET['error'] === 'invalid_image') {
+                        echo "Format gambar harus JPG, JPEG, PNG, atau WEBP.";
+                    } elseif ($_GET['error'] === 'file_too_large') {
+                        echo "Ukuran gambar maksimal 2 MB.";
+                    } elseif ($_GET['error'] === 'upload_failed') {
+                        echo "Gagal mengunggah file gambar ke server.";
+                    } elseif ($_GET['error'] === 'failed') {
+                        echo "Gagal menyimpan data paket.";
+                    }
+                    ?>
+                </div>
+            <?php endif; ?>
 
-        <label>Tanggal Keberangkatan</label><br>
-        <input type="date" name="tanggal_berangkat" required>
-        <br><br>
+            <section class="form-card">
+                <form action="PaketTripController.php?action=store" method="POST" enctype="multipart/form-data">
 
-        <label>Kuota Peserta</label><br>
-        <input type="number" name="kuota" min="1" required>
-        <br><br>
+                    <div class="form-group">
+                        <label for="nama_trip">Nama Trip</label>
+                        <input type="text" id="nama_trip" name="nama_trip" class="form-control" placeholder="contoh: Open Trip Gunung Bromo" required>
+                    </div>
 
-        <label>Deskripsi</label><br>
-        <textarea name="deskripsi" rows="5"></textarea>
-        <br><br>
+                    <div class="form-group">
+                        <label for="destinasi">Destinasi</label>
+                        <input type="text" id="destinasi" name="destinasi" class="form-control" placeholder="contoh: Jawa Timur" required>
+                    </div>
 
-        <label>Nama File Gambar</label><br>
-        <input type="text" name="gambar" placeholder="contoh: bromo.jpg">
-        <br><br>
+                    <div class="form-group">
+                        <label for="harga">Harga per Orang (Rp)</label>
+                        <input type="number" id="harga" name="harga" class="form-control" min="1" step="0.01" placeholder="contoh: 750000" required>
+                    </div>
 
-        <button type="submit">Simpan Paket</button>
+                    <div class="form-group">
+                        <label for="tanggal_berangkat">Tanggal Keberangkatan</label>
+                        <input type="date" id="tanggal_berangkat" name="tanggal_berangkat" class="form-control" required>
+                    </div>
 
-    </form>
+                    <div class="form-group">
+                        <label for="kuota">Kuota Peserta</label>
+                        <input type="number" id="kuota" name="kuota" class="form-control" min="1" placeholder="contoh: 15" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="deskripsi">Deskripsi Perjalanan</label>
+                        <textarea id="deskripsi" name="deskripsi" rows="5" class="form-control" placeholder="Tuliskan fasilitas, itinerary singkat, atau titik kumpul..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gambar">Foto Destinasi</label>
+                        <input type="file" id="gambar" name="gambar" class="form-control" accept=".jpg,.jpeg,.png,.webp">
+                        <span class="form-help">Format: JPG, JPEG, PNG, atau WEBP. Ukuran maksimal 2 MB.</span>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn">Simpan Paket</button>
+                        <a href="PaketTripController.php" class="btn btn-outline">Batal</a>
+                    </div>
+
+                </form>
+            </section>
+
+        </main>
+
+    </div>
 
 </body>
 </html>

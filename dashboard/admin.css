@@ -1,0 +1,396 @@
+/* =========================================
+   PESONA INDONESIA - ADMIN MONOCHROME UI
+   Layout: Sidebar Hitam + Konten Putih
+   ========================================= */
+
+:root {
+    --bg-page: #ffffff;
+    --bg-subtle: #f5f5f5;
+    --text-main: #111111;
+    --text-muted: #555555;
+    --border-light: #e0e0e0;
+    --border-dark: #111111;
+    --black: #111111;
+    --white: #ffffff;
+    --sidebar-width: 250px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* --- Kerangka Utama Sidebar + Konten --- */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- Sidebar Kiri --- */
+.sidebar {
+    width: var(--sidebar-width);
+    flex-shrink: 0;
+    background-color: var(--black);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px 18px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.sidebar-brand {
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #333333;
+}
+
+.sidebar-brand a {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    display: block;
+}
+
+.sidebar-brand small {
+    display: block;
+    font-size: 12px;
+    color: #aaaaaa;
+    margin-top: 2px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar-nav a {
+    display: block;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #dddddd;
+    border: 1px solid transparent;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.sidebar-nav a:hover {
+    color: var(--white);
+    border-color: #444444;
+    background-color: #1f1f1f;
+}
+
+.sidebar-nav a.active {
+    background-color: var(--white);
+    color: var(--black);
+    font-weight: 600;
+}
+
+.sidebar-footer {
+    padding-top: 18px;
+    border-top: 1px solid #333333;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-footer a {
+    display: block;
+    text-align: center;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    border: 1px solid #555555;
+    color: var(--white);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-footer a:hover {
+    background-color: var(--white);
+    color: var(--black);
+    border-color: var(--white);
+}
+
+/* --- Area Konten Utama (Kanan) --- */
+.main-content {
+    flex: 1;
+    min-width: 0;
+    background-color: var(--bg-page);
+    padding: 36px 40px 64px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 20px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.page-header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.page-subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-top: 4px;
+}
+
+/* --- Kartu Menu Dashboard --- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    border: 1px solid var(--border-light);
+    background-color: var(--white);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover {
+    border-color: var(--border-dark);
+    transform: translateY(-2px);
+}
+
+.card h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.card p {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+/* --- Tombol Monokrom --- */
+.btn {
+    display: inline-block;
+    padding: 9px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--black);
+    background-color: var(--black);
+    color: var(--white);
+    text-align: center;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover {
+    background-color: var(--white);
+    color: var(--black);
+}
+
+.btn-outline {
+    background-color: var(--white);
+    color: var(--black);
+}
+
+.btn-outline:hover {
+    background-color: var(--black);
+    color: var(--white);
+}
+
+.btn-sm {
+    padding: 5px 10px;
+    font-size: 13px;
+}
+
+/* --- Alert / Notifikasi --- */
+.alert {
+    padding: 12px 16px;
+    margin-bottom: 24px;
+    font-size: 14px;
+    border: 1px solid var(--border-dark);
+    background-color: var(--bg-subtle);
+}
+
+.alert-success {
+    border-left: 5px solid var(--black);
+}
+
+.alert-error {
+    background-color: var(--black);
+    color: var(--white);
+}
+
+/* --- Tabel Data --- */
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border-light);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 14px;
+}
+
+thead {
+    background-color: var(--black);
+    color: var(--white);
+}
+
+th, td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-light);
+    vertical-align: top;
+}
+
+tbody tr:hover {
+    background-color: var(--bg-subtle);
+}
+
+/* --- Badge Status --- */
+.badge {
+    display: inline-block;
+    padding: 3px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--black);
+}
+
+.badge-solid {
+    background-color: var(--black);
+    color: var(--white);
+}
+
+.badge-outline {
+    background-color: var(--white);
+    color: var(--black);
+}
+
+/* --- Formulir --- */
+.form-card {
+    max-width: 680px;
+    border: 1px solid var(--border-light);
+    padding: 28px;
+    background-color: var(--white);
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 6px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--text-main);
+    background-color: var(--white);
+    border: 1px solid var(--border-light);
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+.form-control:focus {
+    border-color: var(--border-dark);
+}
+
+.form-help {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 5px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.img-preview {
+    max-width: 240px;
+    height: auto;
+    display: block;
+    border: 1px solid var(--border-light);
+    margin: 8px 0;
+}
+
+.action-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+/* --- Responsif untuk Layar Kecil --- */
+@media (max-width: 768px) {
+    .admin-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+    }
+
+    .main-content {
+        padding: 24px 18px 48px;
+    }
+}
+/* --- Utilitas Tambahan untuk Tabel --- */
+.select-sm {
+    padding: 5px 8px;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--text-main);
+    background-color: var(--white);
+    border: 1px solid var(--border-dark);
+    outline: none;
+}
+
+.text-muted {
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.link-underline {
+    text-decoration: underline;
+}

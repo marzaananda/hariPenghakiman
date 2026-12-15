@@ -22,30 +22,82 @@ if ($action === 'create') {
 // Menyimpan data paket
 if ($action === 'store' && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $data = [
-        'nama_trip' => trim($_POST['nama_trip'] ?? ''),
-        'destinasi' => trim($_POST['destinasi'] ?? ''),
-        'harga' => (float) ($_POST['harga'] ?? 0),
-        'tanggal_berangkat' => $_POST['tanggal_berangkat'] ?? '',
-        'kuota' => (int) ($_POST['kuota'] ?? 0),
-        'deskripsi' => trim($_POST['deskripsi'] ?? ''),
-        'gambar' => trim($_POST['gambar'] ?? '')
-    ];
+    $namaTrip         = trim($_POST['nama_trip'] ?? '');
+    $destinasi        = trim($_POST['destinasi'] ?? '');
+    $harga            = (float) ($_POST['harga'] ?? 0);
+    $tanggalBerangkat = $_POST['tanggal_berangkat'] ?? '';
+    $kuota            = (int) ($_POST['kuota'] ?? 0);
+    $deskripsi        = trim($_POST['deskripsi'] ?? '');
 
+    // 1. Validasi input teks terlebih dahulu sebelum memproses file
     if (
-        $data['nama_trip'] === '' ||
-        $data['destinasi'] === '' ||
-        $data['harga'] <= 0 ||
-        $data['tanggal_berangkat'] === '' ||
-        $data['kuota'] <= 0
+        $namaTrip === '' ||
+        $destinasi === '' ||
+        $harga <= 0 ||
+        $tanggalBerangkat === '' ||
+        $kuota <= 0
     ) {
         header("Location: PaketTripController.php?action=create&error=empty");
         exit;
     }
 
+    // 2. Proses upload gambar jika admin memilih file
+    $namaGambar   = '';
+    $tujuanUpload = '';
+
+    if (isset($_FILES['gambar']) && $_FILES['gambar']['error'] !== UPLOAD_ERR_NO_FILE) {
+
+        if ($_FILES['gambar']['error'] !== UPLOAD_ERR_OK) {
+            header("Location: PaketTripController.php?action=create&error=upload_failed");
+            exit;
+        }
+
+        $allowedExt = ['jpg', 'jpeg', 'png', 'webp'];
+        $fileName   = $_FILES['gambar']['name'];
+        $fileSize   = $_FILES['gambar']['size'];
+        $fileTmp    = $_FILES['gambar']['tmp_name'];
+        $ext        = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
+
+        // Cek ekstensi file
+        if (!in_array($ext, $allowedExt, true)) {
+            header("Location: PaketTripController.php?action=create&error=invalid_image");
+            exit;
+        }
+
+        // Cek ukuran maksimal 2 MB (2 * 1024 * 1024 byte)
+        if ($fileSize > 2097152) {
+            header("Location: PaketTripController.php?action=create&error=file_too_large");
+            exit;
+        }
+
+        // Buat nama file unik agar file dengan nama sama tidak saling menimpa
+        $namaGambar   = uniqid('trip_') . '.' . $ext;
+        $tujuanUpload = __DIR__ . '/../imagesguua/' . $namaGambar;
+
+        if (!move_uploaded_file($fileTmp, $tujuanUpload)) {
+            header("Location: PaketTripController.php?action=create&error=upload_failed");
+            exit;
+        }
+    }
+
+    $data = [
+        'nama_trip'         => $namaTrip,
+        'destinasi'         => $destinasi,
+        'harga'             => $harga,
+        'tanggal_berangkat' => $tanggalBerangkat,
+        'kuota'             => $kuota,
+        'deskripsi'         => $deskripsi,
+        'gambar'            => $namaGambar
+    ];
+
     if ($trip->create($data)) {
         header("Location: PaketTripController.php?success=created");
         exit;
+    }
+
+    // Hapus file jika ternyata query database gagal
+    if ($tujuanUpload !== '' && file_exists($tujuanUpload)) {
+        unlink($tujuanUpload);
     }
 
     header("Location: PaketTripController.php?action=create&error=failed");
@@ -83,37 +135,105 @@ if ($action === 'update' && $_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
+    // Ambil data lama untuk mengecek keberadaan paket dan nama file gambar lama
+    $paketLama = $trip->getById($id);
+
+    if (!$paketLama) {
+        header("Location: PaketTripController.php?error=not_found");
+        exit;
+    }
+
     $statusAllowed = ['Tersedia', 'Tidak Tersedia'];
     $statusPaket = $_POST['status_paket'] ?? 'Tersedia';
     if (!in_array($statusPaket, $statusAllowed, true)) {
         $statusPaket = 'Tersedia';
     }
 
-    $data = [
-        'nama_trip' => trim($_POST['nama_trip'] ?? ''),
-        'destinasi' => trim($_POST['destinasi'] ?? ''),
-        'harga' => (float) ($_POST['harga'] ?? 0),
-        'tanggal_berangkat' => $_POST['tanggal_berangkat'] ?? '',
-        'kuota' => (int) ($_POST['kuota'] ?? 0),
-        'deskripsi' => trim($_POST['deskripsi'] ?? ''),
-        'gambar' => trim($_POST['gambar'] ?? ''),
-        'status_paket' => $statusPaket
-    ];
+    $namaTrip         = trim($_POST['nama_trip'] ?? '');
+    $destinasi        = trim($_POST['destinasi'] ?? '');
+    $harga            = (float) ($_POST['harga'] ?? 0);
+    $tanggalBerangkat = $_POST['tanggal_berangkat'] ?? '';
+    $kuota            = (int) ($_POST['kuota'] ?? 0);
+    $deskripsi        = trim($_POST['deskripsi'] ?? '');
 
     if (
-        $data['nama_trip'] === '' ||
-        $data['destinasi'] === '' ||
-        $data['harga'] <= 0 ||
-        $data['tanggal_berangkat'] === '' ||
-        $data['kuota'] <= 0
+        $namaTrip === '' ||
+        $destinasi === '' ||
+        $harga <= 0 ||
+        $tanggalBerangkat === '' ||
+        $kuota <= 0
     ) {
         header("Location: PaketTripController.php?action=edit&id=$id&error=empty");
         exit;
     }
 
+    // Default gunakan nama gambar lama
+    $gambarLama         = $paketLama['gambar'] ?? '';
+    $namaGambar         = $gambarLama;
+    $tujuanUpload       = '';
+    $gambarBaruDiunggah = false;
+
+    // Cek apakah admin memilih file gambar baru
+    if (isset($_FILES['gambar']) && $_FILES['gambar']['error'] !== UPLOAD_ERR_NO_FILE) {
+
+        if ($_FILES['gambar']['error'] !== UPLOAD_ERR_OK) {
+            header("Location: PaketTripController.php?action=edit&id=$id&error=upload_failed");
+            exit;
+        }
+
+        $allowedExt = ['jpg', 'jpeg', 'png', 'webp'];
+        $fileName   = $_FILES['gambar']['name'];
+        $fileSize   = $_FILES['gambar']['size'];
+        $fileTmp    = $_FILES['gambar']['tmp_name'];
+        $ext        = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
+
+        if (!in_array($ext, $allowedExt, true)) {
+            header("Location: PaketTripController.php?action=edit&id=$id&error=invalid_image");
+            exit;
+        }
+
+        if ($fileSize > 2097152) {
+            header("Location: PaketTripController.php?action=edit&id=$id&error=file_too_large");
+            exit;
+        }
+
+        $namaGambar         = uniqid('trip_') . '.' . $ext;
+        $tujuanUpload       = __DIR__ . '/../imagesguua/' . $namaGambar;
+        $gambarBaruDiunggah = true;
+
+        if (!move_uploaded_file($fileTmp, $tujuanUpload)) {
+            header("Location: PaketTripController.php?action=edit&id=$id&error=upload_failed");
+            exit;
+        }
+    }
+
+    $data = [
+        'nama_trip'         => $namaTrip,
+        'destinasi'         => $destinasi,
+        'harga'             => $harga,
+        'tanggal_berangkat' => $tanggalBerangkat,
+        'kuota'             => $kuota,
+        'deskripsi'         => $deskripsi,
+        'gambar'            => $namaGambar,
+        'status_paket'      => $statusPaket
+    ];
+
     if ($trip->update($id, $data)) {
+        // Jika upload foto baru berhasil, hapus file foto lama dari folder imagesguua
+        if ($gambarBaruDiunggah && $gambarLama !== '') {
+            $pathGambarLama = __DIR__ . '/../imagesguua/' . $gambarLama;
+            if (file_exists($pathGambarLama)) {
+                unlink($pathGambarLama);
+            }
+        }
+
         header("Location: PaketTripController.php?success=updated");
         exit;
+    }
+
+    // Jika query update gagal, hapus foto baru yang terlanjur diunggah
+    if ($gambarBaruDiunggah && $tujuanUpload !== '' && file_exists($tujuanUpload)) {
+        unlink($tujuanUpload);
     }
 
     header("Location: PaketTripController.php?action=edit&id=$id&error=failed");
